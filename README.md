@@ -31,6 +31,22 @@ forms = a.PhraseFormsConcordant("красивая кошка")
 // [красивая кошка красивой кошки красивой кошке красивую кошку ...]
 ```
 
+### All parses with tags
+
+`Tag` and `WordForms` return the best tag and untagged forms. `Parses` returns
+every parse of an exact word form (no "е"/"ё" substitution) together with the
+whole lexeme, each form carrying its own tag:
+
+```go
+for _, p := range a.Parses("стали") {
+	fmt.Println(p.Tag, p.Lexeme[0].Word)
+	// VERB,perf,intr plur,past,indc стать
+	// NOUN,inan,femn sing,gent сталь
+	// NOUN,inan,femn sing,datv сталь
+	// ...
+}
+```
+
 ## Dictionary
 
 The embedded dictionary is built from the OpenCorpora v0.92 dataset (revision 417127) compiled by pymorphy2 v0.9.1. It contains:
